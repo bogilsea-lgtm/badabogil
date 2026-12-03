@@ -27,6 +27,7 @@ ul,ol{padding:0;list-style:none}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px}
 .brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none}
 .brand svg{width:40px;height:40px;flex:none}
+.brand .brand__logo{display:block;height:48px;width:auto}
 .brand .brand__wm{width:auto;height:34px;aspect-ratio:3688/1223;margin-left:2px}
 .top__tel{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:1rem;text-decoration:none}
 
