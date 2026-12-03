@@ -164,3 +164,4 @@ ul,ol{padding:0;list-style:none}
 .pdp__img{border-radius:var(--r-card)}
 .btn--solid{box-shadow:0 1px 2px rgba(6,40,46,.28),0 8px 18px -6px rgba(46,124,138,.4)}
 .btn--solid:active{box-shadow:none}
+.foot__brand img{display:block;height:60px;width:auto}
