@@ -313,7 +313,8 @@ td.us{color:var(--ink);font-weight:900}
   <div class="sec__in">
     <h2 class="h2" id="h-pick">우리 집은 몇 마리?</h2>
     <div class="pbox">
-      <div><h3>몇 분이, 무슨 요리 하세요?</h3><span class="sub">두 가지만 고르면 크기와 마릿수를 알려 드립니다.</span></div>
+      <div><h3>몇 분이, 무슨 요리 하세요?</h3><span class="sub">세 가지만 고르면 크기와 마릿수를 알려 드립니다.</span></div>
+      <div class="grp"><span>받는 형태</span><div class="chips" id="chipF" role="group" aria-label="받는 형태"></div></div>
       <div class="grp"><span>드시는 분</span><div class="chips" id="chipP" role="group" aria-label="드시는 분"></div></div>
       <div class="grp"><span>해 드실 요리</span><div class="chips" id="chipD" role="group" aria-label="해 드실 요리"></div></div>
       <div class="rec">
@@ -443,7 +444,7 @@ td.us{color:var(--ink);font-weight:900}
 <footer class="foot">
   <div class="wrap">
     <img src="assets/logo-color.png" alt="바다보길" width="132" height="140" loading="lazy">
-    <p class="foot__links"><a href="/shop.html">상품 보기</a><a href="/guide-size.html">전복 크기 고르는 법</a><a href="/refund.html">환불·교환·배송 안내</a><a href="/terms.html">이용약관</a><a href="/privacy.html">개인정보 처리방침</a><a href="#order">이용안내</a></p>
+    <p class="foot__links"><a href="/shop.html">상품 보기</a><a href="/guide-size.html">전복 크기 고르는 법</a><a href="/guide-prep.html">전복 손질·보관법</a><a href="/refund.html">환불·교환·배송 안내</a><a href="/terms.html">이용약관</a><a href="/privacy.html">개인정보 처리방침</a><a href="#order">이용안내</a></p>
     <p class="foot__info">
       <span>상호 : 바다보길</span><span>대표 : 박영수</span><span>사업자등록번호 : 225-09-25660 <a class="biz-chk" href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=2250925660" target="_blank" rel="noopener">사업자정보확인</a></span><i class="brk" aria-hidden="true"></i><span>통신판매업 신고번호 : <b id="reg-no">2026-전남완도-063</b></span><span>주소 : 전남광주통합특별시 완도군 보길면 부황길 31</span><span>전화 : <a href="tel:01051000830">010-5100-0830</a></span><span class="ig"><a href="https://www.instagram.com/badabogil" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>바다보길 인스타그램</a></span><span>이메일 : <a href="mailto:bogilsea@bogilsea.com">bogilsea@bogilsea.com</a></span><span class="wide">호스팅서비스 제공 : GitHub Pages, Netlify</span>
     </p>
@@ -504,23 +505,29 @@ drawCards();
 /* 우리 집은 몇 마리 */
 var people=[[2,'1~2명'],[4,'3~4명'],[6,'5~6명'],[8,'7명 이상']];
 var dishes=[{id:'raw',label:'회·접대',size:'b',per:2},{id:'grill',label:'버터구이·찜',size:'c',per:2},{id:'jang',label:'전복장',size:'d',per:3},{id:'juk',label:'전복죽·물회',size:'e',per:1.5},{id:'unknown',label:'아직 모르겠어요'}];
-var st={people:4,dish:'grill'};
+var st={people:4,dish:'grill',form:'clean'};
+var forms=[['clean','손질전복'],['live','활전복']];
+function track(n,p){try{if(window.gtag)gtag('event',n,p||{});}catch(e){}}
 function chips(host,list,key,get){host.innerHTML='';list.forEach(function(it){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=get(it)[1];b.setAttribute('aria-pressed',st[key]===get(it)[0]);b.addEventListener('click',function(){st[key]=get(it)[0];render()});host.appendChild(b)})}
 function render(){
+  chips(document.getElementById('chipF'),forms,'form',function(f){return f});
   chips(document.getElementById('chipP'),people,'people',function(p){return p});
   chips(document.getElementById('chipD'),dishes,'dish',function(d){return [d.id,d.label]});
   var pl=(people.filter(function(p){return p[0]===st.people})[0]||people[1])[1];
   var d=dishes.filter(function(x){return x.id===st.dish})[0]||dishes[1],unk=d.id==='unknown';
-  var packs=unk?0:Math.ceil(Math.ceil(st.people*d.per)/8);
+  var live=st.form==='live',cnt=unk?0:Math.ceil(st.people*d.per);
+  var packs=unk?0:Math.ceil(cnt/8);
   var z=unk?null:byId[d.size];
-  document.getElementById('recT').textContent=unk?'크기는 저희가 맞춰요':'손질전복 '+z.range+'미 '+(packs*8)+'마리';
-  document.getElementById('recS').textContent=unk?'주문서에서 ‘잘 모르겠어요’를 고르고 인원만 적어 주세요. 맞춰 담아 드립니다.':pl+' '+d.label+' 기준 · 8마리 '+packs+'팩 · 한 마리 '+z.g;
-  var memo='주문 메모: 드시는 분 '+pl+' · '+(unk?'요리 아직 미정 · 크기 잘 모르겠어요':d.label+' · 손질전복 '+z.range+'미 '+(packs*8)+'마리('+packs+'팩)');
+  var kg=unk||!live?0:Math.max(1,Math.ceil(cnt/z.mid));
+  var fm=live?'활전복 ':'손질전복 ';
+  document.getElementById('recT').textContent=unk?'크기는 저희가 맞춰요':(live?fm+z.range+'미 '+kg+'kg':fm+z.range+'미 '+(packs*8)+'마리');
+  document.getElementById('recS').textContent=unk?'주문서에서 ‘잘 모르겠어요’를 고르고 인원만 적어 주세요. 맞춰 담아 드립니다.':(live?pl+' '+d.label+' 기준 · 약 '+cnt+'마리 · 한 마리 '+z.g+(kg<4?' · 4kg 이상이면 배송비가 무료예요':''):pl+' '+d.label+' 기준 · 8마리 '+packs+'팩 · 한 마리 '+z.g);
+  var memo='주문 메모: 드시는 분 '+pl+' · '+(unk?'요리 아직 미정 · 크기 잘 모르겠어요':d.label+' · '+(live?fm+z.range+'미 '+kg+'kg':fm+z.range+'미 '+(packs*8)+'마리('+packs+'팩)'));
   document.getElementById('memo').textContent=memo;document.getElementById('memo').dataset.t=memo;
 }
 document.getElementById('recGo').addEventListener('click',function(){
   var t=document.getElementById('memo').dataset.t||'';
-  copyText(t).then(function(){document.getElementById('recNote').textContent='메모를 복사했어요. 주문서에 붙여 넣어 주세요.'},function(){document.getElementById('recNote').textContent='복사가 안 돼요. 위 메모를 주문서에 적어 주세요.'});
+  track('recommend_order_click',{form:st.form,dish:st.dish,people:st.people});copyText(t).then(function(){document.getElementById('recNote').textContent='메모를 복사했어요. 주문서에 붙여 넣어 주세요.'},function(){document.getElementById('recNote').textContent='복사가 안 돼요. 위 메모를 주문서에 적어 주세요.'});
 });
 render();
 /* 하단 주문 바: 첫 화면과 맨 아래 주문 영역이 보일 땐 숨김 */
