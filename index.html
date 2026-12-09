@@ -172,7 +172,7 @@ td.us{color:var(--ink);font-weight:900}
 .rv .pf{align-self:flex-start;background:var(--mint);border:2px solid var(--ink);padding:2px 10px;font-size:14px;font-weight:900}
 .rv blockquote{margin:0;font-size:17px;line-height:1.75}
 .rv .who{font-size:15px;color:var(--sub)}
-.rv .gift{font-size:14px;color:var(--sub)}
+.rev__note{text-align:center;font-size:14px;color:var(--sub);margin:0}
 .rv .go{margin-top:auto;font-weight:900;color:var(--blue);text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.rv:hover{transform:none}}
 .trust{background:var(--paper)}
@@ -407,6 +407,7 @@ td.us{color:var(--ink);font-weight:900}
   <div class="sec__in">
     <h2 class="h2" id="h-rev">받아 보신 분들의 이야기</h2>
     <div class="rev__g" id="revList"></div>
+    <p class="rev__note" id="revNote" hidden>일부 후기는 바다보길이 제품을 제공해 작성되었습니다.</p>
   </div>
 </section>
 <script>
@@ -419,8 +420,9 @@ td.us{color:var(--ink);font-weight:900}
     d=(d||[]).filter(function(x){return x&&x.url});if(!d.length)return;
     var P={instagram:'인스타그램',threads:'스레드',blog:'블로그'};
     list.innerHTML=d.map(function(x){var u=String(x.url||'');if(!/^https:\/\//.test(u))return '';
-      return '<a class="rv" href="'+esc(u)+'" target="_blank" rel="noopener nofollow ugc"><span class="pf">'+esc(P[x.platform]||'후기')+'</span>'+(x.quote?'<blockquote>'+esc(x.quote)+'</blockquote>':'')+'<span class="who">'+[x.handle,x.date].filter(Boolean).map(esc).join(' · ')+'</span>'+(x.gifted?'<span class="gift">제품을 무료로 제공받고 작성한 후기입니다.</span>':'')+'<span class="go">원문 보기</span></a>'}).join('');
+      return '<a class="rv" href="'+esc(u)+'" target="_blank" rel="noopener nofollow ugc"><span class="pf">'+esc(P[x.platform]||'후기')+'</span>'+(x.quote?'<blockquote>'+esc(x.quote)+'</blockquote>':'')+'<span class="who">'+[x.handle,x.date].filter(Boolean).map(esc).join(' · ')+'</span>'+'<span class="go">원문 보기</span></a>'}).join('');
     if(!list.innerHTML)return;
+    if(d.some(function(x){return x.gifted}))document.getElementById('revNote').hidden=false;
     sec.hidden=false;
   }).catch(function(){});
 })();
