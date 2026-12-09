@@ -145,7 +145,7 @@ a:hover{color:var(--blue)}
 .cmp .sec__in{max-width:1100px;display:flex;flex-direction:column;gap:40px;align-items:center}
 .cmp h2{text-align:center}
 .tw{width:100%;overflow-x:auto;border:2px solid var(--ink);box-shadow:9px 9px 0 var(--ink);background:#fff}
-table{width:100%;min-width:640px;border-collapse:collapse;text-align:center;font-size:15px}
+table{width:100%;min-width:0;border-collapse:collapse;text-align:center;font-size:15px}
 th,td{border:2px solid var(--ink);padding:16px}
 th{font-family:var(--head);font-weight:400;font-size:20px}
 th.us,td.us{background:var(--mint)}
@@ -153,6 +153,7 @@ th.us{font-size:24px}
 td.l{text-align:left;font-weight:700;font-size:20px}
 td{font-size:18px;color:var(--sub)}
 td.us{color:var(--ink);font-weight:900}
+.cmp table{table-layout:fixed}.cmp th.l{width:34%}.cmp td.us{text-align:left;word-break:keep-all}
 .idc{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:center;width:100%;margin-top:24px}
 .idc__img{flex:0 1 520px;position:relative;height:clamp(380px,60vw,520px);width:100%;max-width:520px}
 .idc__img img{position:absolute;height:auto;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
@@ -333,7 +334,7 @@ td.us{color:var(--ink);font-weight:900}
   </div>
 </section>
 
-<div class="sec prom" style="border-top:2px solid var(--ink)">
+<div class="sec prom" id="promise" style="border-top:2px solid var(--ink)">
   <img class="bgimg" src="assets/island-coast.jpg" alt="초록 언덕과 푸른 남해 바다" style="object-position:center 75%" loading="lazy">
   <div class="shade"></div>
   <section class="sec__in" style="position:relative" aria-label="바다보길의 과정">
@@ -353,16 +354,17 @@ td.us{color:var(--ink);font-weight:900}
 <section class="sec cmp" id="card" aria-labelledby="h-card">
   <svg class="wave" aria-hidden="true"><defs><pattern id="wv2" width="24" height="11" patternUnits="userSpaceOnUse"><path d="M0 5.5 Q6 1 12 5.5 T24 5.5" fill="none" stroke="#BFE3D3" stroke-width="1.5"/></pattern></defs><rect width="100%" height="100%" fill="url(#wv2)"/></svg>
   <div class="sec__in">
-    <h2 class="h2" id="h-card">포장에 적힌 것부터<br>다릅니다</h2>
-    <div class="tw" tabindex="0" role="region" aria-label="포장 정보 비교표">
+    <h2 class="h2" id="h-card">상자 안에<br>적어 보내는 것</h2>
+    <div class="tw" tabindex="0" role="region" aria-label="바다보길 상자에 적어 보내는 정보">
       <table>
-        <thead><tr><th scope="col"><span class="sr">항목</span></th><th class="us" scope="col">바다보길</th><th scope="col">흔한 마트 포장</th><th scope="col">일반 온라인몰</th></tr></thead>
+        <thead><tr><th scope="col"><span class="sr">항목</span></th><th class="us" scope="col">바다보길</th></tr></thead>
         <tbody>
-          <tr><th scope="row" class="l" style="font-family:inherit;font-size:20px;text-align:left">산지 표기</th><td class="us">보길도 어가 이름</td><td>완도산</td><td>제각각</td></tr>
-          <tr><th scope="row" class="l" style="font-family:inherit;font-size:20px;text-align:left">건진 날</th><td class="us">카드에 적음</td><td>건진 날 없이 포장일만</td><td>확인 어려움</td></tr>
-          <tr><th scope="row" class="l" style="font-family:inherit;font-size:20px;text-align:left">손질 상태</th><td class="us">껍질·내장 정리</td><td>껍데기째가 많음</td><td>확인 어려움</td></tr>
-          <tr><th scope="row" class="l" style="font-family:inherit;font-size:20px;text-align:left">문제가 생기면</th><td class="us">사진 보내면 바다보길이 안내</td><td>매장 고객센터</td><td>판매처 고객센터</td></tr>
-          <tr><th scope="row" class="l" style="font-family:inherit;font-size:20px;text-align:left">가격 보기</th><td class="us">그날 시세, 문자로 먼저</td><td>가격표</td><td>제각각</td></tr>
+          <tr><th scope="row" class="l" style="font-family:inherit;text-align:left">키운 곳</th><td class="us">보길도, 키운 어가 이름까지</td></tr>
+          <tr><th scope="row" class="l" style="font-family:inherit;text-align:left">건진 날</th><td class="us">이력카드에 손으로 적음</td></tr>
+          <tr><th scope="row" class="l" style="font-family:inherit;text-align:left">크기</th><td class="us">미(1kg당 마릿수)로 표기</td></tr>
+          <tr><th scope="row" class="l" style="font-family:inherit;text-align:left">손질 상태</th><td class="us">손질전복은 껍질·내장 정리</td></tr>
+          <tr><th scope="row" class="l" style="font-family:inherit;text-align:left">문제가 생기면</th><td class="us">카드 사진과 함께 연락하면 바다보길이 안내</td></tr>
+          <tr><th scope="row" class="l" style="font-family:inherit;text-align:left">가격</th><td class="us">그날 시세를 문자로 먼저 알려 드림</td></tr>
         </tbody>
       </table>
     </div>
@@ -373,7 +375,7 @@ td.us{color:var(--ink);font-weight:900}
   </div>
 </section>
 
-<section class="sec trust" aria-labelledby="h-trust">
+<section class="sec trust" id="trust" aria-labelledby="h-trust">
   <div class="sec__in">
     <h2 class="h2" id="h-trust">믿으셔도 되는지,<br>직접 확인하실 수 있습니다</h2>
     <div class="photo"><img class="bgimg" src="assets/abalone-hands-hd.jpg" alt="두 손 가득 담은 활전복" style="object-position:center 55%" loading="lazy"></div>
@@ -387,6 +389,21 @@ td.us{color:var(--ink);font-weight:900}
     </div>
   </div>
 </section>
+
+<script>
+/* A/B 테스트(ab1): A = 크기 먼저(기존 순서), B = 신뢰 먼저(약속·이력카드·확인 섹션을 크기 선택 앞으로). 
+   같은 방문자는 같은 안을 계속 봅니다. 확인용: 주소 뒤에 ?ab=A 또는 ?ab=B */
+(function(){
+  var k='bdbg_ab1',v=null,m=/[?&]ab=([AB])/.exec(location.search);
+  if(m){v=m[1]}else{try{v=localStorage.getItem(k)}catch(e){}}
+  if(v!=='A'&&v!=='B'){v=Math.random()<.5?'A':'B'}
+  try{localStorage.setItem(k,v)}catch(e){}
+  window.BDBG_AB=v;document.documentElement.setAttribute('data-ab',v);
+  if(v==='B'){var p=document.getElementById('products');
+    ['promise','card','trust'].forEach(function(id){var el=document.getElementById(id);if(el&&p)p.parentNode.insertBefore(el,p)});}
+  try{if(window.gtag){gtag('set','user_properties',{ab_landing:v});gtag('event','ab_exposure',{ab_test:'ab1',ab_variant:v})}}catch(e){}
+})();
+</script>
 
 <section class="sec store" aria-labelledby="h-store">
   <img class="bgimg" src="assets/ice-tray2.jpg" alt="얼음 위 쟁반에 담은 전복" loading="lazy">
@@ -466,7 +483,7 @@ td.us{color:var(--ink);font-weight:900}
 var FORM={url:'https://docs.google.com/forms/d/e/1FAIpQLScvtWg3hSCw0N1LGQkWj8c77Kzbh4OOO74PVKVQ3ZuOdBomSQ/viewform',entry:'1678689332'};
 var sid=Math.random().toString(36).slice(2,10);
 /* 주문서 링크에 접수 코드(S1-xxxxxx)를 넣어, 이 페이지에서 들어온 주문임을 구분합니다. */
-[].forEach.call(document.querySelectorAll('a[data-form]'),function(a){a.href=FORM.url+'?usp=pp_url&entry.'+encodeURIComponent(FORM.entry)+'='+encodeURIComponent('S1-'+sid)});
+[].forEach.call(document.querySelectorAll('a[data-form]'),function(a){a.href=FORM.url+'?usp=pp_url&entry.'+encodeURIComponent(FORM.entry)+'='+encodeURIComponent('S1'+(window.BDBG_AB||'')+'-'+sid)});
 function copyText(t){
   if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
   return new Promise(function(res,rej){try{var e=document.createElement('textarea');e.value=t;e.setAttribute('readonly','');e.style.position='fixed';e.style.opacity='0';document.body.appendChild(e);e.select();var ok=document.execCommand('copy');document.body.removeChild(e);ok?res():rej()}catch(x){rej(x)}});
@@ -495,7 +512,7 @@ function drawCards(){
     cards.appendChild(el);
   });
   [].forEach.call(cards.querySelectorAll('a[data-form]'),function(a,i){
-    a.href=FORM.url+'?usp=pp_url&entry.'+encodeURIComponent(FORM.entry)+'='+encodeURIComponent('S1-'+sid);
+    a.href=FORM.url+'?usp=pp_url&entry.'+encodeURIComponent(FORM.entry)+'='+encodeURIComponent('S1'+(window.BDBG_AB||'')+'-'+sid);
     a.addEventListener('click',function(){var z=sizes[i];try{copyText('주문 메모: '+(tab==='clean'?'손질전복 ':'활전복 ')+z.range+'미')}catch(e){}});
   });
 }
@@ -509,7 +526,7 @@ var people=[[2,'1~2명'],[4,'3~4명'],[6,'5~6명'],[8,'7명 이상']];
 var dishes=[{id:'raw',label:'회·접대',size:'b',per:2},{id:'grill',label:'버터구이·찜',size:'c',per:2},{id:'jang',label:'전복장',size:'d',per:3},{id:'juk',label:'전복죽·물회',size:'e',per:1.5},{id:'unknown',label:'아직 모르겠어요'}];
 var st={people:4,dish:'grill',form:'clean'};
 var forms=[['clean','손질전복'],['live','활전복']];
-function track(n,p){try{if(window.gtag)gtag('event',n,p||{});}catch(e){}}
+function track(n,p){p=p||{};p.ab_variant=window.BDBG_AB||'';try{if(window.gtag)gtag('event',n,p);}catch(e){}}
 function chips(host,list,key,get){host.innerHTML='';list.forEach(function(it){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=get(it)[1];b.setAttribute('aria-pressed',st[key]===get(it)[0]);b.addEventListener('click',function(){st[key]=get(it)[0];render()});host.appendChild(b)})}
 function render(){
   chips(document.getElementById('chipF'),forms,'form',function(f){return f});
