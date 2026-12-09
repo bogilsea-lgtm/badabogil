@@ -419,7 +419,7 @@ td.us{color:var(--ink);font-weight:900}
     d=(d||[]).filter(function(x){return x&&x.url});if(!d.length)return;
     var P={instagram:'인스타그램',threads:'스레드',blog:'블로그'};
     list.innerHTML=d.map(function(x){var u=String(x.url||'');if(!/^https:\/\//.test(u))return '';
-      return '<a class="rv" href="'+esc(u)+'" target="_blank" rel="noopener nofollow ugc"><span class="pf">'+esc(P[x.platform]||'후기')+'</span>'+(x.quote?'<blockquote>'+esc(x.quote)+'</blockquote>':'')+'<span class="who">'+esc(x.handle||'')+(x.date?' · '+esc(x.date):'')+'</span>'+(x.gifted?'<span class="gift">제품을 무료로 제공받고 작성한 후기입니다.</span>':'')+'<span class="go">원문 보기</span></a>'}).join('');
+      return '<a class="rv" href="'+esc(u)+'" target="_blank" rel="noopener nofollow ugc"><span class="pf">'+esc(P[x.platform]||'후기')+'</span>'+(x.quote?'<blockquote>'+esc(x.quote)+'</blockquote>':'')+'<span class="who">'+[x.handle,x.date].filter(Boolean).map(esc).join(' · ')+'</span>'+(x.gifted?'<span class="gift">제품을 무료로 제공받고 작성한 후기입니다.</span>':'')+'<span class="go">원문 보기</span></a>'}).join('');
     if(!list.innerHTML)return;
     sec.hidden=false;
   }).catch(function(){});
