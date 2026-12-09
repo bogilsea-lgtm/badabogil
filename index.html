@@ -420,7 +420,7 @@ td.us{color:var(--ink);font-weight:900}
     d=(d||[]).filter(function(x){return x&&x.url});if(!d.length)return;
     var P={instagram:'인스타그램',threads:'스레드',blog:'블로그'};
     list.innerHTML=d.map(function(x){var u=String(x.url||'');if(!/^https:\/\//.test(u))return '';
-      return '<a class="rv" href="'+esc(u)+'" target="_blank" rel="noopener nofollow ugc"><span class="pf">'+esc(P[x.platform]||'후기')+'</span>'+(x.quote?(function(q){q=String(q).replace(/^["“]+|["”]+$/g,'');var c=Math.max(0,q.length-4);return '<blockquote>“'+esc(q.slice(0,c))+'<span style="white-space:nowrap">'+esc(q.slice(c))+'”</span></blockquote>'})(x.quote):'')+'<span class="who">'+[x.handle,x.date].filter(Boolean).map(esc).join(' · ')+'</span>'+'<span class="go">원문 보기</span></a>'}).join('');
+      return '<a class="rv" href="'+esc(u)+'" target="_blank" rel="noopener nofollow ugc"><span class="pf">'+esc(x.who||P[x.platform]||'후기')+'</span>'+(x.quote?(function(q){q=String(q).replace(/^["“]+|["”]+$/g,'');var c=Math.max(0,q.length-4);return '<blockquote>“'+esc(q.slice(0,c))+'<span style="white-space:nowrap">'+esc(q.slice(c))+'”</span></blockquote>'})(x.quote):'')+'<span class="who">'+[x.handle,x.date].filter(Boolean).map(esc).join(' · ')+'</span>'+'<span class="go">'+(P[x.platform]?esc(P[x.platform])+'에서 ':'')+'원문 보기</span></a>'}).join('');
     if(!list.innerHTML)return;
     if(d.some(function(x){return x.gifted}))document.getElementById('revNote').hidden=false;
     sec.hidden=false;
