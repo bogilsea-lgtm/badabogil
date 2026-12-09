@@ -162,6 +162,15 @@ td.us{color:var(--ink);font-weight:900}
 .idc p{flex:1 1 320px;font-size:18px;line-height:1.8}
 
 /* trust */
+.rev{background:var(--cream)}
+.rev .sec__in{display:flex;flex-direction:column;gap:36px}
+.rev h2{text-align:center}
+.rev__g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.rv{background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:26px;margin:0;display:flex;flex-direction:column;gap:12px}
+.rv blockquote{margin:0;font-size:17px;line-height:1.75}
+.rv figcaption{font-size:15px;color:var(--sub)}
+.rv .gift{font-size:14px;color:var(--sub)}
+.rv img{width:100%;height:auto;border:2px solid var(--ink)}
 .trust{background:var(--paper)}
 .trust .sec__in{display:flex;flex-direction:column;gap:48px}
 .trust h2{text-align:center}
@@ -390,6 +399,24 @@ td.us{color:var(--ink);font-weight:900}
   </div>
 </section>
 
+<section class="sec rev" id="reviews" aria-labelledby="h-rev" hidden>
+  <div class="sec__in">
+    <h2 class="h2" id="h-rev">받아 보신 분들의 이야기</h2>
+    <div class="rev__g" id="revList"></div>
+  </div>
+</section>
+<script>
+/* 후기: /reviews.json 에 승인한 후기만 넣습니다. 한 건도 없으면 섹션은 보이지 않습니다. */
+(function(){
+  var sec=document.getElementById('reviews'),list=document.getElementById('revList');
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  fetch('/reviews.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).then(function(d){
+    d=(d||[]).filter(function(x){return x&&x.text});if(!d.length)return;
+    list.innerHTML=d.map(function(x){return '<figure class="rv">'+(x.photo?'<img src="'+esc(x.photo)+'" alt="'+esc(x.name)+'님이 보내 주신 사진" loading="lazy">':'')+'<blockquote>'+esc(x.text)+'</blockquote><figcaption>'+esc(x.name)+(x.place?' · '+esc(x.place):'')+(x.product?' · '+esc(x.product):'')+(x.date?' · '+esc(x.date):'')+'</figcaption>'+(x.gifted?'<span class="gift">제품을 무료로 제공받고 작성한 후기입니다.</span>':'')+'</figure>'}).join('');
+    sec.hidden=false;
+  }).catch(function(){});
+})();
+</script>
 <script>
 /* A/B 테스트(ab1): A = 크기 먼저(기존 순서), B = 신뢰 먼저(약속·이력카드·확인 섹션을 크기 선택 앞으로). 
    같은 방문자는 같은 안을 계속 봅니다. 확인용: 주소 뒤에 ?ab=A 또는 ?ab=B */
@@ -400,7 +427,7 @@ td.us{color:var(--ink);font-weight:900}
   try{localStorage.setItem(k,v)}catch(e){}
   window.BDBG_AB=v;document.documentElement.setAttribute('data-ab',v);
   if(v==='B'){var p=document.getElementById('products');
-    ['promise','card','trust'].forEach(function(id){var el=document.getElementById(id);if(el&&p)p.parentNode.insertBefore(el,p)});}
+    ['promise','card','trust','reviews'].forEach(function(id){var el=document.getElementById(id);if(el&&p)p.parentNode.insertBefore(el,p)});}
   try{if(window.gtag){gtag('set','user_properties',{ab_landing:v});gtag('event','ab_exposure',{ab_test:'ab1',ab_variant:v})}}catch(e){}
 })();
 </script>
