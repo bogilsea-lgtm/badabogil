@@ -166,11 +166,15 @@ td.us{color:var(--ink);font-weight:900}
 .rev .sec__in{display:flex;flex-direction:column;gap:36px}
 .rev h2{text-align:center}
 .rev__g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
-.rv{background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:26px;margin:0;display:flex;flex-direction:column;gap:12px}
+.rv{background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:24px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink);min-height:44px}
+.rv:hover{color:var(--ink);transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--ink)}
+.rv:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.rv .pf{align-self:flex-start;background:var(--mint);border:2px solid var(--ink);padding:2px 10px;font-size:14px;font-weight:900}
 .rv blockquote{margin:0;font-size:17px;line-height:1.75}
-.rv figcaption{font-size:15px;color:var(--sub)}
+.rv .who{font-size:15px;color:var(--sub)}
 .rv .gift{font-size:14px;color:var(--sub)}
-.rv img{width:100%;height:auto;border:2px solid var(--ink)}
+.rv .go{margin-top:auto;font-weight:900;color:var(--blue);text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.rv:hover{transform:none}}
 .trust{background:var(--paper)}
 .trust .sec__in{display:flex;flex-direction:column;gap:48px}
 .trust h2{text-align:center}
@@ -406,13 +410,17 @@ td.us{color:var(--ink);font-weight:900}
   </div>
 </section>
 <script>
-/* 후기: /reviews.json 에 승인한 후기만 넣습니다. 한 건도 없으면 섹션은 보이지 않습니다. */
+/* 후기: 인스타·스레드·블로그에 올라온 후기의 링크를 /reviews.json 에 넣습니다. 한 건도 없으면 섹션은 보이지 않습니다.
+   형식: {"platform":"instagram|threads|blog","url":"https://...","handle":"@아이디","quote":"(선택, 작성자 허락받은 한두 문장)","date":"2026-12","gifted":true} */
 (function(){
   var sec=document.getElementById('reviews'),list=document.getElementById('revList');
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   fetch('/reviews.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():[]}).then(function(d){
-    d=(d||[]).filter(function(x){return x&&x.text});if(!d.length)return;
-    list.innerHTML=d.map(function(x){return '<figure class="rv">'+(x.photo?'<img src="'+esc(x.photo)+'" alt="'+esc(x.name)+'님이 보내 주신 사진" loading="lazy">':'')+'<blockquote>'+esc(x.text)+'</blockquote><figcaption>'+esc(x.name)+(x.place?' · '+esc(x.place):'')+(x.product?' · '+esc(x.product):'')+(x.date?' · '+esc(x.date):'')+'</figcaption>'+(x.gifted?'<span class="gift">제품을 무료로 제공받고 작성한 후기입니다.</span>':'')+'</figure>'}).join('');
+    d=(d||[]).filter(function(x){return x&&x.url});if(!d.length)return;
+    var P={instagram:'인스타그램',threads:'스레드',blog:'블로그'};
+    list.innerHTML=d.map(function(x){var u=String(x.url||'');if(!/^https:\/\//.test(u))return '';
+      return '<a class="rv" href="'+esc(u)+'" target="_blank" rel="noopener nofollow ugc"><span class="pf">'+esc(P[x.platform]||'후기')+'</span>'+(x.quote?'<blockquote>'+esc(x.quote)+'</blockquote>':'')+'<span class="who">'+esc(x.handle||'')+(x.date?' · '+esc(x.date):'')+'</span>'+(x.gifted?'<span class="gift">제품을 무료로 제공받고 작성한 후기입니다.</span>':'')+'<span class="go">원문 보기</span></a>'}).join('');
+    if(!list.innerHTML)return;
     sec.hidden=false;
   }).catch(function(){});
 })();
